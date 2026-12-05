@@ -51,7 +51,7 @@
     "sass": "^1.108.2",
     "tailwindcss": "^4.3.4",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.71.2",
+    "typescript-eslint": "^8.74.0",
     "yarn-audit-fix": "^11.1.0"
   },
   "resolutions": {
