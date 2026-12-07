@@ -13,13 +13,14 @@ Roorkee.org is a Next.js community website for people who have lived in Roorkee,
 yarn dev          # Start development server on http://localhost:3000
 yarn build        # Build for production (IMPORTANT: Only run when explicitly requested by user, not after every change)
 yarn start        # Start production server
-yarn lint:fix     # Fix linting issues in .tsx files
+yarn lint         # Lint with Oxlint
+yarn lint:fix     # Fix auto-fixable lint issues
 ```
 
 ### Package Management
 ```bash
 yarn install      # Install dependencies
-yarn add next@latest react@latest react-dom@latest eslint-config-next@latest  # Upgrade Next.js
+yarn add next@latest react@latest react-dom@latest  # Upgrade Next.js
 yarn upgrade      # Upgrade all packages
 ```
 
@@ -138,8 +139,10 @@ Firebase Functions run in a separate repository but interact with the same Fireb
 - Strict mode: disabled
 - JSX: preserve (Next.js handles transformation)
 
-### ESLint Config (`eslint.config.mjs`)
-- React rules: react-in-jsx-scope off, prop-types off, no-unescaped-entities off
+### Lint Config (`.oxlintrc.json`)
+- Linter: [Oxlint](https://oxc.rs) (replaced ESLint so TypeScript 7 can be used; typescript-eslint does not support TS 7 yet)
+- Rules: ESLint, typescript-eslint and eslint-plugin-react recommended sets, migrated with `@oxlint/migrate`
+- `no-restricted-imports` blocks `firebase/compat`
 - Ignores: node_modules/, .next/
 
 ## Branching & Deployment

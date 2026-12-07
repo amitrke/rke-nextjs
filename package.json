@@ -10,7 +10,8 @@
     "build": "next build",
     "start": "next start",
     "next": "next",
-    "lint:fix": "eslint --fix --ext .tsx",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
     "audit:fix": "yarn-audit-fix"
   },
   "dependencies": {
@@ -36,22 +37,15 @@
     "xss": "^1.0.17"
   },
   "devDependencies": {
-    "@eslint/compat": "^2.1.1",
-    "@eslint/js": "^10.0.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/dompurify": "^3.2.0",
     "@types/draft-js": "^0.11.20",
     "@types/react-draft-wysiwyg": "^1.13.9",
-    "@typescript-eslint/eslint-plugin": "^8.72.1",
-    "@typescript-eslint/parser": "^8.72.1",
-    "eslint": "10.14.0",
-    "eslint-config-next": "^16.5.0",
-    "eslint-plugin-react": "^7.37.5",
+    "oxlint": "^1.97.0",
     "postcss": "^8.5.34",
     "sass": "^1.108.2",
     "tailwindcss": "^4.3.4",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.74.0",
+    "typescript": "^7.0.2",
     "yarn-audit-fix": "^11.1.0"
   },
   "resolutions": {

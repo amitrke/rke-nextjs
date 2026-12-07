@@ -6,7 +6,7 @@ description: Triage open Dependabot pull requests for rke-nextjs and automatical
 # Triage and auto-merge Dependabot PRs (rke-nextjs)
 
 Dependabot (`.github/dependabot.yml`) runs weekly for npm (`/`, target
-**`develop`**, react/react-dom/@types and next/eslint-config-next grouped) and
+**`develop`**, react/react-dom/@types grouped) and
 for GitHub Actions. Policy: **merge everything that is not failing the checks
 that run on PR creation.** No per-PR confirmation, and bump size (including
 major) is not a reason to hold. Merging to `develop` only updates
