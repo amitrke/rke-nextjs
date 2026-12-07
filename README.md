@@ -125,7 +125,7 @@ See https://nextjs.org/docs/upgrading
 
 ```
 npx @tailwindcss/upgrade
-yarn add next@latest react@latest react-dom@latest eslint-config-next@latest
+yarn add next@latest react@latest react-dom@latest
 yarn upgrade -u
 ```
 

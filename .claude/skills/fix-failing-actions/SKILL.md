@@ -6,7 +6,7 @@ description: Look through the most recent GitHub Actions runs for rke-nextjs, di
 # Diagnose and fix failing GitHub Actions runs (rke-nextjs)
 
 Workflows in `.github/workflows/`: `typecheck.yml` (`npx tsc --noEmit`, PRs and
-pushes to `master`/`develop`), `eslint.yml` (ESLint → SARIF, `master`), and
+pushes to `master`/`develop`), `lint.yml` (Oxlint → SARIF, `master`), and
 `codeql-analysis.yml`. Vercel builds/deploys separately (not in Actions). Find
 real failures, fix what's fixable from the repo, and clearly report the rest.
 
@@ -30,13 +30,13 @@ gh run view <id> --log-failed | tail -n 80
 Find the failing step and the real error line (yarn/npm `warn` lines are
 noise). Classify:
 
-- **Fixable in the repo**: TypeScript errors, ESLint errors, `yarn.lock` out of
+- **Fixable in the repo**: TypeScript errors, Oxlint errors, `yarn.lock` out of
   sync with `package.json` (`--frozen-lockfile` failure), broken workflow YAML,
   wrong Node version or paths.
 - **Dependabot PR broken by the bump itself** (e.g. React/Next major with
   incompatible types or peers): not a repo bug. Report it and recommend
   holding/closing; don't hand-edit Dependabot branches. Note react/react-dom
-  and next/eslint-config-next are grouped, so they should move together.
+  are grouped, so they should move together.
 - **Infra / transient**: registry outages, runner failures, timeouts. Suggest
   `gh run rerun <id> --failed`; only rerun if the user says so.
 - **Needs secrets or the user's accounts**: missing/expired secrets, Vercel or
@@ -51,7 +51,7 @@ workflow file, which is authoritative):
 ```
 yarn install --frozen-lockfile
 npx tsc --noEmit        # typecheck.yml
-npx eslint .            # eslint.yml
+npx oxlint              # lint.yml
 ```
 
 **Do not run `yarn build`** unless the user asks (resource-intensive; none of

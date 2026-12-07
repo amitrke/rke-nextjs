@@ -96,7 +96,7 @@ EOF
 ## Worth mentioning when relevant
 
 - CI on PRs: `typecheck.yml` (`npx tsc --noEmit`, on PRs to `master`/`develop`),
-  `eslint.yml` and `codeql-analysis.yml` (PRs to `master`). Vercel also builds a
+  `lint.yml` (Oxlint) and `codeql-analysis.yml` (PRs to `master`). Vercel also builds a
   preview for each PR.
 - Firebase Functions live in a separate project (`rke-firebase-functions`) and
   deploy from their own pipeline, so a change here doesn't ship them.

@@ -27,10 +27,10 @@ Thank you for your interest in contributing to the Roorkee.org Next.js applicati
 
 ## Code Style
 
-This project uses [ESLint](https://eslint.org/) to enforce a consistent code style. Before committing your changes, please run the linter to make sure your code conforms to the project's style guidelines.
+This project uses [Oxlint](https://oxc.rs/) to enforce a consistent code style. Before committing your changes, please run the linter to make sure your code conforms to the project's style guidelines.
 
 ```bash
-pnpm run lint
+yarn lint
 ```
 
 ## Questions?

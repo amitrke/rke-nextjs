@@ -10,7 +10,7 @@ This repository is already on Firebase Web SDK modular imports. This checklist t
 
 ## Completed In This Pass
 
-- Added ESLint guard to block `firebase/compat` imports.
+- Added a lint guard (now in `.oxlintrc.json`) to block `firebase/compat` imports.
 - Updated remote config helper to explicit `getRemoteConfig(app)` usage with SSR-safe guard.
 - Hardened Firestore wrapper methods:
   - Added input guards for ambiguous/invalid write and append operations.
@@ -26,4 +26,4 @@ This repository is already on Firebase Web SDK modular imports. This checklist t
 
 - Add lightweight unit tests around `firebase/firestore.ts` wrapper behavior.
 - Consider narrowing `FirestoreWriteParams` to a discriminated union for stricter compile-time safety.
-- Keep running ESLint in CI to prevent regressions.
+- Keep running the linter (Oxlint) in CI to prevent regressions.
