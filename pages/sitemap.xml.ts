@@ -97,8 +97,9 @@ export async function getServerSideProps({ res }) {
         db.collection('posts').where('public', '==', true).get(),
         db.collection('albums').where('public', '==', true).where('approved', '==', true).get(),
     ]);
-    const posts = postsSnap.docs.map(d => ({ id: d.id, ...(d.data() as PostType) }));
-    const albums = albumsSnap.docs.map(d => ({ id: d.id, ...(d.data() as AlbumType) }));
+    const posts = postsSnap.docs.map(d => ({ ...(d.data() as PostType), id: d.id }));
+    // Stored album documents can hold an empty `id` field, so the document ID must win.
+    const albums = albumsSnap.docs.map(d => ({ ...(d.data() as AlbumType), id: d.id }));
 
     // We generate the XML sitemap with the posts data
     const sitemap = generateSiteMap(siteUrl, posts, albums);

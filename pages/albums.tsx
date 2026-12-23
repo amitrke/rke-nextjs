@@ -52,7 +52,7 @@ export async function getStaticProps() {
         .where('public', '==', true)
         .where('approved', '==', true)
         .get();
-    const dbList = snapshot.docs.map(doc => ({ id: doc.id, ...(doc.data() as AlbumType) }));
+    const dbList = snapshot.docs.map(doc => ({ ...(doc.data() as AlbumType), id: doc.id }));
     const bucketUrlMap = {}
     dbList.forEach(x => {
         const url = getImageBucketUrl(x.images[0], 's', x.userId);

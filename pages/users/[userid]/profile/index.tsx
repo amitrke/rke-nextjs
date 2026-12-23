@@ -41,7 +41,7 @@ export const getStaticProps = (async (context) => {
         .where('userId', '==', userId)
         .orderBy('updateDate', 'desc')
         .get()
-        .then(snap => snap.docs.map(d => ({ id: d.id, ...(d.data() as AlbumType) })));
+        .then(snap => snap.docs.map(d => ({ ...(d.data() as AlbumType), id: d.id })));
     const recentPostsPromise = getPostsAdmin({ limit: 5 });
 
     const [user, posts, albums, recentPosts] = await Promise.all([userPromise, postsPromise, albumsPromise, recentPostsPromise])
