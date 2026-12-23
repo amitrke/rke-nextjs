@@ -106,7 +106,8 @@ export default function Newspaper({ edition, dates, lang = 'en', otherHref }: Pr
         {otherHref && <link rel="alternate" hrefLang="hi" href={`${SITE}/weekly/hi/${edition.date}`} />}
       </Head>
       <div lang={lang} className="bg-[#faf7ef] font-serif text-stone-900">
-        <div className="mx-auto max-w-6xl px-4 py-8">
+        {/* The header's text size buttons set --reader-scale. */}
+        <div className="mx-auto max-w-6xl px-4 py-8" style={{ zoom: 'var(--reader-scale, 1)' }}>
           <header className="border-b-4 border-double border-stone-900 text-center">
             {otherHref && (
               <p className="text-right text-sm"><Link href={otherHref} className="underline">{t.other}</Link></p>
