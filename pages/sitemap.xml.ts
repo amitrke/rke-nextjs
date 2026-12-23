@@ -1,5 +1,6 @@
 import { getAdminFirestore } from "../firebase/firebaseAdmin";
 import { PostType } from "../firebase/types";
+import { hasEdition, listEditionDates } from "../lib/weeklyEditions";
 import type { AlbumType } from "./account/editAlbum";
 
 const DEFAULT_SITE_URL = 'https://www.roorkee.org';
@@ -11,6 +12,17 @@ function toIsoDate(timestamp?: number) {
         } catch {
                 return undefined;
         }
+}
+
+// Slugs, categories and IDs are written by users, so they're escaped before
+// going into the XML.
+function escapeXml(value: string) {
+    return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
 }
 
 function generateSiteMap(siteUrl: string, posts: PostType[], albums: AlbumType[]) {
@@ -56,12 +68,22 @@ function generateSiteMap(siteUrl: string, posts: PostType[], albums: AlbumType[]
              <changefreq>daily</changefreq>
              <priority>0.8</priority>
          </url>
+     ${listEditionDates()
+                        .flatMap((date) => [`/weekly/${date}`, ...(hasEdition(date, 'hi') ? [`/weekly/hi/${date}`] : [])])
+                        .map((path) => `
+            <url>
+                                <loc>${siteUrl}${escapeXml(path)}</loc>
+                                <changefreq>weekly</changefreq>
+                                <priority>0.7</priority>
+            </url>
+            `)
+                        .join('')}
      ${posts
                         .map(({ category, slug, updateDate }) => {
                                 const lastmod = toIsoDate(updateDate);
                 return `
             <url>
-                                <loc>${siteUrl}/post/${category}/${slug}</loc>
+                                <loc>${siteUrl}/post/${escapeXml(category)}/${escapeXml(slug)}</loc>
                                 ${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}
                                 <changefreq>monthly</changefreq>
                                 <priority>0.7</priority>
@@ -74,7 +96,7 @@ function generateSiteMap(siteUrl: string, posts: PostType[], albums: AlbumType[]
                                 const lastmod = toIsoDate(updateDate);
                 return `
             <url>
-                                <loc>${siteUrl}/album/${id}</loc>
+                                <loc>${siteUrl}/album/${escapeXml(id)}</loc>
                                 ${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}
                                 <changefreq>monthly</changefreq>
                                 <priority>0.6</priority>

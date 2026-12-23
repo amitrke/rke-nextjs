@@ -1,11 +1,14 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/router";
+import TextSize from "./TextSize";
 import { useUser } from "../../firebase/useUser";
 import { useAdminStatus } from "../../firebase/useAdminStatus";
 
 export default function TopNavigationBar() {
     const [isOpen, setIsOpen] = useState(false);
+    const isWeekly = useRouter().pathname.startsWith("/weekly");
 
     return (
         <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
@@ -15,12 +18,14 @@ export default function TopNavigationBar() {
                     <span>Roorkee.org</span>
                 </Link>
 
+                {isWeekly && <TextSize className="ml-auto inline-flex md:hidden" />}
+
                 <button
                     type="button"
                     onClick={() => setIsOpen((value) => !value)}
                     aria-expanded={isOpen}
                     aria-controls="site-nav-mobile"
-                    className="ml-auto inline-flex rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-700 hover:bg-slate-100 md:hidden"
+                    className={`${isWeekly ? "" : "ml-auto "}inline-flex rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-700 hover:bg-slate-100 md:hidden`}
                 >
                     Menu
                 </button>
@@ -30,12 +35,14 @@ export default function TopNavigationBar() {
                         <NavLink href="/" label="Home" />
                         <NavLink href="/posts" label="Posts" />
                         <NavLink href="/news/1" label="News" />
+                        <NavLink href="/weekly" label="Weekly" />
                         <NavLink href="/events" label="Events" />
                         <NavLink href="/albums" label="Albums" />
                         <NavLink href="/contact" label="Contact" />
                     </div>
                     <div className="ml-4 flex items-center">
                         <UserInfo />
+                        {isWeekly && <TextSize className="ml-3 inline-flex" />}
                     </div>
                 </nav>
             </div>
@@ -46,6 +53,7 @@ export default function TopNavigationBar() {
                         <NavLink href="/" label="Home" onClick={() => setIsOpen(false)} />
                         <NavLink href="/posts" label="Posts" onClick={() => setIsOpen(false)} />
                         <NavLink href="/news/1" label="News" onClick={() => setIsOpen(false)} />
+                        <NavLink href="/weekly" label="Weekly" onClick={() => setIsOpen(false)} />
                         <NavLink href="/events" label="Events" onClick={() => setIsOpen(false)} />
                         <NavLink href="/albums" label="Albums" onClick={() => setIsOpen(false)} />
                         <NavLink href="/contact" label="Contact" onClick={() => setIsOpen(false)} />

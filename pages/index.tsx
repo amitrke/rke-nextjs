@@ -167,6 +167,18 @@ function IndexDev({ posts = [], news = [], events = [], albums = [], data = defa
                       )}
                     </Link>        </section>
 
+        {/* The weekly newspaper */}
+        <section className="my-6 flex flex-wrap items-center justify-between gap-3 border-y-4 border-double border-stone-900 bg-[#faf7ef] px-4 py-4 font-serif text-stone-900">
+          <div>
+            <Link href="/weekly" className="text-2xl font-black">The Roorkee Weekly</Link>
+            <p className="text-sm">The week&apos;s news from Roorkee and nearby, with sports, gold rates and the forecast.</p>
+          </div>
+          <div className="flex gap-4 text-sm font-bold underline">
+            <Link href="/weekly">Read this week</Link>
+            <Link href="/weekly/hi" lang="hi">हिन्दी में पढ़ें</Link>
+          </div>
+        </section>
+
         {/* Posts Section */}
         <section className={styles.section}>
             <div className={styles.sectionHeader}>
