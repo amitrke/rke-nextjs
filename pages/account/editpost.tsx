@@ -73,6 +73,10 @@ const EditPost = () => {
   // refresh the old URL's cached page.
   const savedPathRef = useRef<string | undefined>(undefined);
 
+  // Slug of a post that has been published. It is kept on later saves so that
+  // editing the title doesn't move the page and break links to it.
+  const publishedSlugRef = useRef<string | undefined>(undefined);
+
   if (id && typeof (id) == "string" && post.id === "") {
     setPost({ ...post, id });
   }
@@ -94,6 +98,7 @@ const EditPost = () => {
       if (post) {
         if (!post.id) post.id = postId;
         savedPathRef.current = post.slug ? `/post/${post.category}/${post.slug}` : undefined;
+        publishedSlugRef.current = post.public || post.approved ? post.slug : undefined;
         setPost(post);
       }
     } catch (error) {
@@ -110,7 +115,7 @@ const EditPost = () => {
     const button: HTMLElement = element.currentTarget;
     const spinner = button.querySelector('.spinner-border');
     if (spinner) spinner.classList.remove('hidden');
-    const slug = Slugify.default(post.title, { lower: true, strict: true });
+    const slug = publishedSlugRef.current || Slugify.default(post.title, { lower: true, strict: true });
     setPost({ ...post, slug });
     
     if (post.public) {
@@ -145,6 +150,8 @@ const EditPost = () => {
         ? { header: "Submitted", body: "Your post has been submitted for review. It will be visible once approved by a moderator." }
         : { header: "Notice", body: "Post saved. Could not submit for review — please try again." });
     }
+
+    if (post.public) publishedSlugRef.current = slug;
 
     // Refresh the live site's cached pages for this post so the change shows
     // up immediately rather than after the ISR revalidate period.
