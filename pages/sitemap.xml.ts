@@ -72,7 +72,7 @@ function generateSiteMap(siteUrl: string, posts: PostType[], albums: AlbumType[]
                         .flatMap((date) => [`/weekly/${date}`, ...(hasEdition(date, 'hi') ? [`/weekly/hi/${date}`] : [])])
                         .map((path) => `
             <url>
-                                <loc>${siteUrl}${path}</loc>
+                                <loc>${siteUrl}${escapeXml(path)}</loc>
                                 <changefreq>weekly</changefreq>
                                 <priority>0.7</priority>
             </url>
