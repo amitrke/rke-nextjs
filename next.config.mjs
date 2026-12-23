@@ -10,6 +10,10 @@ const nextConfig = {
     includePaths: [path.join(__dirname, 'styles')],
   },
   turbopack: {},
+  // The sitemap lists editions by reading these files at request time.
+  outputFileTracingIncludes: {
+    '/sitemap.xml': ['./data/weekly/*.json'],
+  },
   images: {
     remotePatterns: [
       {
