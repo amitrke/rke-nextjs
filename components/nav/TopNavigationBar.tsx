@@ -30,6 +30,7 @@ export default function TopNavigationBar() {
                         <NavLink href="/" label="Home" />
                         <NavLink href="/posts" label="Posts" />
                         <NavLink href="/news/1" label="News" />
+                        <NavLink href="/weekly" label="Weekly" />
                         <NavLink href="/events" label="Events" />
                         <NavLink href="/albums" label="Albums" />
                         <NavLink href="/contact" label="Contact" />
@@ -46,6 +47,7 @@ export default function TopNavigationBar() {
                         <NavLink href="/" label="Home" onClick={() => setIsOpen(false)} />
                         <NavLink href="/posts" label="Posts" onClick={() => setIsOpen(false)} />
                         <NavLink href="/news/1" label="News" onClick={() => setIsOpen(false)} />
+                        <NavLink href="/weekly" label="Weekly" onClick={() => setIsOpen(false)} />
                         <NavLink href="/events" label="Events" onClick={() => setIsOpen(false)} />
                         <NavLink href="/albums" label="Albums" onClick={() => setIsOpen(false)} />
                         <NavLink href="/contact" label="Contact" onClick={() => setIsOpen(false)} />
