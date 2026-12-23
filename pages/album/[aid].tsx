@@ -67,7 +67,7 @@ export const getStaticProps = (async (context) => {
     });
 
     const albumProp: AlbumPropType = {
-        album: albumDoc,
+        album: { ...albumDoc, id: aid },
         user: userDoc,
         images: imageResponseArray,
         cacheCreatedAt: uiDateFormat((new Date()).getTime())

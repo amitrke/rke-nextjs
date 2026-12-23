@@ -10,7 +10,8 @@
     "build": "next build",
     "start": "next start",
     "next": "next",
-    "lint:fix": "eslint --fix --ext .tsx",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
     "audit:fix": "yarn-audit-fix"
   },
   "dependencies": {
@@ -18,17 +19,17 @@
     "@fortawesome/free-brands-svg-icons": "^7.3.1",
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
     "@fortawesome/react-fontawesome": "^3.5.0",
-    "@sentry/nextjs": "^11.11.0",
+    "@sentry/nextjs": "^11.23.0",
     "@types/probe-image-size": "^7.2.5",
-    "dompurify": "^3.4.18",
+    "dompurify": "^3.5.1",
     "draft-js": "^0.11.7",
     "draftjs-to-html": "^0.9.1",
-    "firebase": "^13.3.0",
+    "firebase": "^13.4.0",
     "firebase-admin": "^14.5.1",
-    "immutable": "5.1.10",
+    "immutable": "5.2.1",
     "js-cookie": "^3.0.8",
-    "next": "^16.4.6",
-    "probe-image-size": "^7.4.0",
+    "next": "^16.5.0",
+    "probe-image-size": "^7.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-draft-wysiwyg": "^1.15.0",
@@ -36,29 +37,21 @@
     "xss": "^1.0.17"
   },
   "devDependencies": {
-    "@eslint/compat": "^2.1.1",
-    "@eslint/js": "^10.0.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/dompurify": "^3.2.0",
     "@types/draft-js": "^0.11.20",
     "@types/react-draft-wysiwyg": "^1.13.9",
-    "@typescript-eslint/eslint-plugin": "^8.72.1",
-    "@typescript-eslint/parser": "^8.72.1",
-    "eslint": "10.14.0",
-    "eslint-config-next": "^16.4.6",
-    "eslint-plugin-react": "^7.37.5",
-    "postcss": "^8.5.29",
+    "oxlint": "^1.97.0",
+    "postcss": "^8.5.34",
     "sass": "^1.108.2",
     "tailwindcss": "^4.3.4",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.71.2",
+    "typescript": "^7.0.2",
     "yarn-audit-fix": "^11.1.0"
   },
   "resolutions": {
     "**/draft-js/immutable": "^3.8.3",
     "**/@types/draft-js/immutable": "^3.8.3",
     "lodash": ">=4.18.0",
-    "uuid": ">=11.1.1",
-    "jose": "^5.9.6"
+    "uuid": ">=11.1.1"
   }
 }

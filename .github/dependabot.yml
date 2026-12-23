@@ -22,7 +22,6 @@ updates:
       nextjs:
         patterns:
           - "next"
-          - "eslint-config-next"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
