@@ -1,11 +1,11 @@
 /* Large desktop (xl: ≥1400px) */
 @media (min-width: 1400px) {
     .heroText h1 {
-        font-size: 60px;
+        font-size: 40px;
     }
 
     .heroText p {
-        font-size: 20px;
+        font-size: 18px;
     }
 
     .sectionTitle {
@@ -25,7 +25,7 @@
     }
 
     .hero {
-        padding: 60px 30px;
+        padding: 22px 30px;
     }
 
     .weatherContainer {
@@ -33,22 +33,22 @@
     }
 
     .weatherWidget .temp {
-        font-size: 40px;
+        font-size: 28px;
     }
 
     .weatherWidget h4 {
-        font-size: 22px;
+        font-size: 16px;
     }
 }
 
 /* 2K / ultrawide (≥1920px) */
 @media (min-width: 1920px) {
     .heroText h1 {
-        font-size: 72px;
+        font-size: 44px;
     }
 
     .heroText p {
-        font-size: 22px;
+        font-size: 19px;
     }
 
     .sectionTitle {
@@ -60,11 +60,11 @@
     }
 
     .weatherWidget .temp {
-        font-size: 48px;
+        font-size: 30px;
     }
 
     .hero {
-        padding: 80px 40px;
+        padding: 26px 40px;
     }
 }
 
@@ -92,8 +92,8 @@
 /* Hero Section */
 .hero {
     background-color: #e9ecef;
-    padding: 40px 20px;
-    margin-bottom: 40px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -121,28 +121,28 @@
 }
 
 .heroText h1 {
-    font-size: 48px;
-    margin-bottom: 20px;
+    font-size: 34px;
+    margin-bottom: 6px;
 }
 
 .heroText p {
     font-size: 18px;
-    margin-bottom: 30px;
+    margin-bottom: 12px;
 }
 
 .heroActions {
     display: flex;
     gap: 15px;
-    margin-top: 30px;
+    margin-top: 0;
 }
 
 .heroText .ctaButton {
     background-color: #007bff;
     color: #fff;
-    padding: 15px 30px;
+    padding: 8px 20px;
     text-decoration: none;
     border-radius: 5px;
-    font-size: 18px;
+    font-size: 16px;
     transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
@@ -154,10 +154,10 @@
 .ctaButtonSecondary {
     background-color: transparent;
     color: #007bff;
-    padding: 15px 30px;
+    padding: 6px 18px;
     text-decoration: none;
     border-radius: 5px;
-    font-size: 18px;
+    font-size: 16px;
     border: 2px solid #007bff;
     transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
 }
@@ -173,7 +173,7 @@
     background-color: rgba(255, 255, 255, 0.8);
     border: 1px solid #ddd;
     border-radius: 10px;
-    padding: 20px;
+    padding: 6px 12px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     width: 35%;
     max-width: 400px;
@@ -197,22 +197,22 @@
 /* Weather Widget */
 .weatherWidget {
     text-align: center;
-    padding: 10px;
+    padding: 2px 8px;
     border-radius: 10px;
 }
 
 .weatherWidget h4 {
-    margin: 0 0 10px;
-    font-size: 18px;
+    margin: 0;
+    font-size: 15px;
 }
 
 .weatherWidget .temp {
-    font-size: 32px;
+    font-size: 24px;
     font-weight: bold;
 }
 
 .weatherWidget .condition {
-    font-size: 16px;
+    font-size: 14px;
     text-transform: capitalize;
     display: flex;
     align-items: center;
@@ -220,8 +220,8 @@
 }
 
 .weatherWidget .condition img {
-    width: 50px;
-    height: 50px;
+    width: 36px;
+    height: 36px;
 }
 
 /* Section */
