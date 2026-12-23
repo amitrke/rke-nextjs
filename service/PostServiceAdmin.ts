@@ -113,7 +113,7 @@ export async function getAlbumsAdmin(
         .limit(args.limit)
         .get();
 
-    const albums = snapshot.docs.map(doc => ({ id: doc.id, ...(doc.data() as AlbumType) }));
+    const albums = snapshot.docs.map(doc => ({ ...(doc.data() as AlbumType), id: doc.id }));
     const imageUrls = getImageUrls(albums, 's');
     return albums.map((album, i) => ({ ...album, images: imageUrls[i] }));
 }
