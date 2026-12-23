@@ -1,5 +1,6 @@
 import { getAdminFirestore } from "../firebase/firebaseAdmin";
 import { PostType } from "../firebase/types";
+import { hasEdition, listEditionDates } from "../lib/weeklyEditions";
 import type { AlbumType } from "./account/editAlbum";
 
 const DEFAULT_SITE_URL = 'https://www.roorkee.org';
@@ -56,6 +57,16 @@ function generateSiteMap(siteUrl: string, posts: PostType[], albums: AlbumType[]
              <changefreq>daily</changefreq>
              <priority>0.8</priority>
          </url>
+     ${listEditionDates()
+                        .flatMap((date) => [`/weekly/${date}`, ...(hasEdition(date, 'hi') ? [`/weekly/hi/${date}`] : [])])
+                        .map((path) => `
+            <url>
+                                <loc>${siteUrl}${path}</loc>
+                                <changefreq>weekly</changefreq>
+                                <priority>0.7</priority>
+            </url>
+            `)
+                        .join('')}
      ${posts
                         .map(({ category, slug, updateDate }) => {
                                 const lastmod = toIsoDate(updateDate);
