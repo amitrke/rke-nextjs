@@ -53,7 +53,7 @@ Dependabot groups the first two the same way.
 | Package | Pin | Why |
 |---|---|---|
 | `immutable` (under draft-js) | `resolutions` `**/draft-js/immutable` and `**/@types/draft-js/immutable` `^3.8.3` | draft-js doesn't support immutable 4/5; forcing 5 crashed the post editor ("getKey is not a function", commit 9931fc7). The top-level `immutable` 5.x is for sass and is fine. |
-| `jose` | `resolutions` `^5.9.6` | Security pin for `firebase-admin → jwks-rsa → jose` (commit d4a2dba). Only lift it when `firebase-admin`'s `jwks-rsa` declares jose 6, never by changing the resolution alone. |
+| `jose` | `resolutions` `^5.9.6` | Security pin for `firebase-admin → jwks-rsa → jose` (commit d4a2dba). Only lift it when `firebase-admin`'s `jwks-rsa` declares jose 6, never by changing the resolution alone. jose 6 is ESM-only and `jwks-rsa` still `require()`s it, which fails on Vercel with ERR_REQUIRE_ESM (broke production 2026-12-23), so also confirm server routes on a Vercel preview. |
 | `lodash`, `uuid` | `resolutions` `>=` | Security floors, not upgrade targets. Leave as is. |
 | `draft-js` | `^0.11.7` | Unmaintained; no newer major. Replacing the editor is a project, not an upgrade. |
 
