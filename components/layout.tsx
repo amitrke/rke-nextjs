@@ -1,4 +1,5 @@
 import TopNavigationBar from './nav/TopNavigationBar'
+import { NoticeBanner } from './Notice'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ReactNode } from 'react'
@@ -11,7 +12,10 @@ export default function Layout({ children }: LayoutProps) {
   return (
     <div className="min-h-screen bg-white text-slate-900">
       <TopNavigationBar />
-      <main className="w-full pt-20">{children}</main>
+      <main className="w-full pt-20">
+        <NoticeBanner />
+        {children}
+      </main>
       <Footer />
     </div>
   )
