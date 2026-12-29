@@ -10,6 +10,7 @@ import { ModerationQueueItem } from '../../firebase/types';
 import { uiDateFormat } from '../../components/ui/uiUtils';
 import { getFirestore, collection, getDocs, writeBatch } from 'firebase/firestore';
 import { initApp } from '../../firebase/initFirebase';
+import { NoticeEditor } from '../../components/Notice';
 
 const ModerationPage = () => {
     const router = useRouter();
@@ -247,6 +248,7 @@ const ModerationPage = () => {
                 </Button>
             </div>
 
+            <NoticeEditor getToken={getToken} />
             <Tabs defaultActiveKey="posts" className="mb-4">
                 <Tab
                     eventKey="posts"
