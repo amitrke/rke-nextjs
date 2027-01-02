@@ -41,7 +41,7 @@
     "@types/dompurify": "^3.2.0",
     "@types/draft-js": "^0.11.20",
     "@types/react-draft-wysiwyg": "^1.13.9",
-    "oxlint": "^1.97.0",
+    "oxlint": "^1.99.0",
     "postcss": "^8.5.34",
     "sass": "^2.2.0",
     "tailwindcss": "^4.3.4",
